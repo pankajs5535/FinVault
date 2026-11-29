@@ -197,6 +197,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IFeeService, FeeService>();
         services.AddScoped<IReportConfigurationService, ReportConfigurationService>();
 
+
+        services.AddScoped<IDocumentService, DocumentService>();
+        services.AddScoped<IEmployeeService, EmployeeService>();
+
         // 30. IDENTITY AND SECURITY SERVICES
 
         services.AddFinVaultIdentity(configuration);

@@ -23,6 +23,15 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
+
+
+if (app.Environment.IsDevelopment())
+{
+    await DatabaseSeeder.SeedAdministratorAsync(
+        app.Services,
+        app.Configuration);
+}
+
 // 4. GLOBAL EXCEPTION HANDLING
 
 app.UseGlobalExceptionMiddleware();
