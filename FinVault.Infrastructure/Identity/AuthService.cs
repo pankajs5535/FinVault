@@ -229,5 +229,73 @@ public sealed class AuthService : IAuthService
             _unitOfWork.RefreshToken.Update(token);
         }
     }
+
+
+    public async Task<bool> RegisterAsync(
+    RegisterRequestDto request,
+    CancellationToken cancellationToken = default)
+    {
+        // Normalize registration inputs.
+        var username = request.Username.Trim();
+        var email = request.Email.Trim();
+        var phoneNumber = request.PhoneNumber?.Trim();
+
+        // Check for duplicate username and email.
+        if (await _unitOfWork.User.ExistsByUsernameAsync(username) ||
+            await _unitOfWork.User.ExistsByEmailAsync(email))
+        {
+            return false;
+        }
+
+        // Check phone number only when supplied.
+        if (!string.IsNullOrWhiteSpace(phoneNumber) &&
+            await _unitOfWork.User.ExistsByPhoneNumberAsync(phoneNumber))
+        {
+            return false;
+        }
+
+        // Retrieve the predefined Customer role.
+        var role = await _unitOfWork.Role.GetByNameAsync("Customer");
+
+        if (role is null || !role.IsActive)
+            return false;
+
+        // Create the new customer user.
+        var user = new User
+        {
+            Username = username,
+            Email = email,
+            PhoneNumber = string.IsNullOrWhiteSpace(phoneNumber)
+                ? null
+                : phoneNumber,
+
+            PasswordHash = string.Empty,
+            SecurityStamp = Guid.NewGuid().ToString("N"),
+
+            UserType = "Customer",
+            RoleId = role.RoleId,
+
+            IsActive = true,
+            IsEmailVerified = false,
+            IsPhoneVerified = false,
+            IsTwoFactorEnabled = false,
+
+            FailedLoginAttempts = 0,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        // Hash the password using the existing password hashing service.
+        user.PasswordHash = _passwordHashService.HashPassword(
+            user,
+            request.Password);
+
+        // Add the user and commit database changes.
+        await _unitOfWork.User.AddAsync(user);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return true;
+    }
+
+
 }
 

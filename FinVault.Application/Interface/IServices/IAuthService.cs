@@ -28,5 +28,9 @@ public interface IAuthService
         ChangePasswordRequestDto request,
         int userId,
         CancellationToken cancellationToken = default);
+
+    Task<bool> RegisterAsync(
+    RegisterRequestDto request,
+    CancellationToken cancellationToken = default);
 }
 

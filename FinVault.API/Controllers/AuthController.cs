@@ -1,5 +1,6 @@
 ﻿
 using FinVault.Application.DTOs.AuthDtos;
+using FinVault.Application.DTOs.UserDtos;
 using FinVault.Application.Interfaces.Services;
 using FinVault.Shared.Responses;
 using Microsoft.AspNetCore.Authorization;
@@ -26,8 +27,7 @@ public sealed class AuthController : ControllerBase
     [HttpPost("login")]
     [ProducesResponseType(typeof(ApiResponse<AuthResponseDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<IActionResult> Login(
-        [FromBody] LoginRequestDto request,
+    public async Task<IActionResult> Login([FromBody] LoginRequestDto request,
         CancellationToken cancellationToken)
     {
         var response = await _authService.LoginAsync(
@@ -144,4 +144,22 @@ public sealed class AuthController : ControllerBase
         var deviceName = Request.Headers["X-Device-Name"].ToString();
         return string.IsNullOrWhiteSpace(deviceName) ? null : deviceName.Trim();
     }
+
+
+
+    [HttpPost("register")]
+    [AllowAnonymous]
+    public async Task<IActionResult> Register([FromBody] RegisterRequestDto request,CancellationToken cancellationToken)
+    {
+        var result = await _authService.RegisterAsync(
+            request,
+            cancellationToken);
+
+        if (!result)
+            return BadRequest("Registration failed.");
+
+        return Ok("User registered successfully.");
+    }
+
+
 }
