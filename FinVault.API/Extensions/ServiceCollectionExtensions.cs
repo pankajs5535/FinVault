@@ -250,6 +250,19 @@ public static class ServiceCollectionExtensions
             });
         });
 
+
+        // 36. CORS CONFIGURATION
+        services.AddCors(options =>
+        {
+            options.AddPolicy("FinVaultCors", policy =>
+            {
+                policy
+                    .WithOrigins("http://localhost:3000")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials();
+            });
+        });
         return services;
     }
 }

@@ -48,6 +48,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// 7. CORS
+app.UseCors("FinVaultCors");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
