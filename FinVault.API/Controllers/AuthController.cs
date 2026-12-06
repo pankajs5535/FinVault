@@ -279,9 +279,7 @@ public sealed class AuthController : ControllerBase
     // REFRESH TOKEN COOKIE
     // =========================================================
 
-    private void SetRefreshTokenCookie(
-        string refreshToken,
-        DateTime expiresAtUtc)
+    private void SetRefreshTokenCookie(string refreshToken,DateTime expiresAtUtc) 
     {
         Response.Cookies.Append(
             RefreshTokenCookieName,
