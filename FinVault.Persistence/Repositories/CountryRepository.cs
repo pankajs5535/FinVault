@@ -74,7 +74,41 @@ public class CountryRepository : GenericRepository<Country>, ICountryRepository
 
     // Searches countries by name, ISO codes, numeric code or phone code.
     // Supports optional active-status filtering and pagination.
-    public async Task<IEnumerable<Country>> SearchCountriesAsync(string? searchTerm, bool? isActive, int pageNumber, int pageSize)
+    //public async Task<IEnumerable<Country>> SearchCountriesAsync(string? searchTerm, bool? isActive, int pageNumber, int pageSize)
+    //{
+    //    if (pageNumber < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageNumber));
+
+    //    if (pageSize < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+    //    var query = _dbSet.AsNoTracking().AsQueryable();
+
+    //    if (!string.IsNullOrWhiteSpace(searchTerm))
+    //    {
+    //        searchTerm = searchTerm.Trim();
+
+    //        query = query.Where(c =>
+    //            c.Name.Contains(searchTerm) ||
+    //            c.IsoAlpha2Code.Contains(searchTerm) ||
+    //            c.IsoAlpha3Code.Contains(searchTerm) ||
+    //            c.NumericCode.Contains(searchTerm) ||
+    //            (c.PhoneCode != null && c.PhoneCode.Contains(searchTerm)));
+    //    }
+
+    //    if (isActive.HasValue)
+    //        query = query.Where(c => c.IsActive == isActive.Value);
+
+    //    return await query.OrderBy(c => c.Name)
+    //        .Skip((pageNumber - 1) * pageSize)
+    //        .Take(pageSize)
+    //        .ToListAsync();
+    //}
+    public async Task<(IEnumerable<Country> Items, int TotalCount)> SearchCountriesAsync(
+    string? searchTerm,
+    bool? isActive,
+    int pageNumber,
+    int pageSize)
     {
         if (pageNumber < 1)
             throw new ArgumentOutOfRangeException(nameof(pageNumber));
@@ -88,7 +122,10 @@ public class CountryRepository : GenericRepository<Country>, ICountryRepository
         {
             searchTerm = searchTerm.Trim();
 
+            var isCountryId = int.TryParse(searchTerm, out var countryId);
+
             query = query.Where(c =>
+               (isCountryId && c.CountryId == countryId) ||
                 c.Name.Contains(searchTerm) ||
                 c.IsoAlpha2Code.Contains(searchTerm) ||
                 c.IsoAlpha3Code.Contains(searchTerm) ||
@@ -99,12 +136,16 @@ public class CountryRepository : GenericRepository<Country>, ICountryRepository
         if (isActive.HasValue)
             query = query.Where(c => c.IsActive == isActive.Value);
 
-        return await query.OrderBy(c => c.Name)
+        var totalCount = await query.CountAsync();
+
+        var items = await query
+            .OrderBy(c => c.Name)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync();
-    }
 
+        return (items, totalCount);
+    }
     // Returns recently created country records.
     // Useful for administrative monitoring.
     public async Task<IEnumerable<Country>> GetRecentlyAddedCountriesAsync(int count)

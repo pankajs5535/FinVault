@@ -1,9 +1,9 @@
-﻿
-using AutoMapper;
+﻿using AutoMapper;
 using FinVault.Application.DTOs.CountryDtos;
 using FinVault.Application.Interfaces.Services;
 using FinVault.Application.Interface.IUnitOfWork;
 using FinVault.Domain.Entities;
+using FinVault.Application.DTOs.Common;
 
 namespace FinVault.Application.Services;
 
@@ -260,11 +260,33 @@ public class CountryService : ICountryService
 
     // 4. SEARCH AND ADMINISTRATION
 
-    public async Task<IEnumerable<CountryDto>> SearchAsync(
-        string? searchTerm,
-        bool? isActive,
-        int pageNumber,
-        int pageSize)
+    //public async Task<IEnumerable<CountryDto>> SearchAsync(
+    //    string? searchTerm,
+    //    bool? isActive,
+    //    int pageNumber,
+    //    int pageSize)
+    //{
+    //    if (pageNumber < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageNumber));
+
+    //    if (pageSize < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+    //    var countries = await _unitOfWork.Country.SearchCountriesAsync(
+    //        searchTerm,
+    //        isActive,
+    //        pageNumber,
+    //        pageSize);
+
+    //    return _mapper.Map<IEnumerable<CountryDto>>(countries);
+    //}
+
+
+    public async Task<PagedResponseDto<CountryDto>> SearchAsync(
+    string? searchTerm,
+    bool? isActive,
+    int pageNumber,
+    int pageSize)
     {
         if (pageNumber < 1)
             throw new ArgumentOutOfRangeException(nameof(pageNumber));
@@ -272,13 +294,19 @@ public class CountryService : ICountryService
         if (pageSize < 1)
             throw new ArgumentOutOfRangeException(nameof(pageSize));
 
-        var countries = await _unitOfWork.Country.SearchCountriesAsync(
+        var (items, totalCount) = await _unitOfWork.Country.SearchCountriesAsync(
             searchTerm,
             isActive,
             pageNumber,
             pageSize);
 
-        return _mapper.Map<IEnumerable<CountryDto>>(countries);
+        return new PagedResponseDto<CountryDto>
+        {
+            Items = _mapper.Map<IEnumerable<CountryDto>>(items),
+            PageNumber = pageNumber,
+            PageSize = pageSize,
+            TotalCount = totalCount
+        };
     }
 
     public async Task<IEnumerable<CountryDto>> GetRecentlyAddedCountriesAsync(int count)

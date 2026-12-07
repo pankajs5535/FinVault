@@ -1,4 +1,5 @@
-﻿using FinVault.Application.DTOs.CountryDtos;
+﻿using FinVault.Application.DTOs.Common;
+using FinVault.Application.DTOs.CountryDtos;
 
 namespace FinVault.Application.Interfaces.Services
 {
@@ -28,11 +29,16 @@ namespace FinVault.Application.Interfaces.Services
         Task<CountryDto?> GetCountryDetailsAsync(int countryId);
 
         // 4. SEARCH AND ADMINISTRATION
-        Task<IEnumerable<CountryDto>> SearchAsync(
-            string? searchTerm,
-            bool? isActive,
-            int pageNumber,
-            int pageSize);
+        //Task<IEnumerable<CountryDto>> SearchAsync(
+        //    string? searchTerm,
+        //    bool? isActive,
+        //    int pageNumber,
+        //    int pageSize);
+        Task<PagedResponseDto<CountryDto>> SearchAsync(
+         string? searchTerm,
+         bool? isActive,
+         int pageNumber,
+         int pageSize);
 
         Task<IEnumerable<CountryDto>> GetRecentlyAddedCountriesAsync(int count);
 

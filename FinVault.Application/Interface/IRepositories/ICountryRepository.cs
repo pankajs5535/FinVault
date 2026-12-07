@@ -53,12 +53,16 @@ public interface ICountryRepository : IGenericRepository<Country>
     // Searches countries by name or ISO codes.
     // Supports active-status filtering and pagination.
     // Useful for country administration screens.
-    Task<IEnumerable<Country>> SearchCountriesAsync(
+    //Task<IEnumerable<Country>> SearchCountriesAsync(
+    //    string? searchTerm,
+    //    bool? isActive,
+    //    int pageNumber,
+    //    int pageSize);
+    Task<(IEnumerable<Country> Items, int TotalCount)> SearchCountriesAsync(
         string? searchTerm,
         bool? isActive,
         int pageNumber,
         int pageSize);
-
 
     // Returns recently created country records.
     // Uses CreatedAt to support administrative monitoring.

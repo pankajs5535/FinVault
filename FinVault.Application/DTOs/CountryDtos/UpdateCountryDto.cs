@@ -10,11 +10,11 @@ public class UpdateCountryDto
     public int CountryId { get; set; }
 
     [Required]
-    [StringLength(2)]
+    [StringLength(5)]
     public string IsoAlpha2Code { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(3)]
+    [StringLength(5)]
     public string IsoAlpha3Code { get; set; } = string.Empty;
 
     [Required]

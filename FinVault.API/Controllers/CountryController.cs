@@ -1,9 +1,9 @@
-﻿
-using FinVault.Application.DTOs.CountryDtos;
+﻿using FinVault.Application.DTOs.CountryDtos;
 using FinVault.Application.Interfaces.Services;
 using FinVault.Shared.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinVault.Application.DTOs.Common;
 
 namespace FinVault.API.Controllers;
 
@@ -184,12 +184,29 @@ public sealed class CountryController : ControllerBase
 
     // ==================== SEARCH AND ADMINISTRATION ====================
 
+    //[HttpGet("search")]
+    //public async Task<IActionResult> Search(
+    //    [FromQuery] string? searchTerm,
+    //    [FromQuery] bool? isActive,
+    //    [FromQuery] int pageNumber = 1,
+    //    [FromQuery] int pageSize = 10)
+    //{
+    //    if (pageNumber < 1 || pageSize < 1)
+    //        return BadRequest(ApiResponse<object>.FailureResponse(
+    //            "Page number and page size must be greater than zero.", 400));
+
+    //    var data = await _countryService.SearchAsync(
+    //        searchTerm, isActive, pageNumber, pageSize);
+
+    //    return Ok(ApiResponse<IEnumerable<CountryDto>>.SuccessResponse(data));
+    //}
+
     [HttpGet("search")]
     public async Task<IActionResult> Search(
-        [FromQuery] string? searchTerm,
-        [FromQuery] bool? isActive,
-        [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10)
+    [FromQuery] string? searchTerm,
+    [FromQuery] bool? isActive,
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10)
     {
         if (pageNumber < 1 || pageSize < 1)
             return BadRequest(ApiResponse<object>.FailureResponse(
@@ -198,7 +215,7 @@ public sealed class CountryController : ControllerBase
         var data = await _countryService.SearchAsync(
             searchTerm, isActive, pageNumber, pageSize);
 
-        return Ok(ApiResponse<IEnumerable<CountryDto>>.SuccessResponse(data));
+        return Ok(ApiResponse<PagedResponseDto<CountryDto>>.SuccessResponse(data));
     }
 
     [HttpGet("recent")]
