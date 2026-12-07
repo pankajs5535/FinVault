@@ -75,27 +75,94 @@ public class CountryService : ICountryService
         return _mapper.Map<CountryDto>(country);
     }
 
+    //public async Task<CountryDto?> UpdateAsync(UpdateCountryDto dto)
+    //{
+    //    var country = await _unitOfWork.Country.GetByIdAsync(dto.CountryId);
+
+    //    if (country == null)
+    //        return null;
+
+    //    var alpha2 = await _unitOfWork.Country.GetByIsoAlpha2CodeAsync(dto.IsoAlpha2Code);
+    //    var alpha3 = await _unitOfWork.Country.GetByIsoAlpha3CodeAsync(dto.IsoAlpha3Code);
+    //    var numeric = await _unitOfWork.Country.GetByNumericCodeAsync(dto.NumericCode);
+    //    var name = await _unitOfWork.Country.GetByNameAsync(dto.Name);
+
+    //    if ((alpha2 != null && alpha2.CountryId != dto.CountryId) ||
+    //        (alpha3 != null && alpha3.CountryId != dto.CountryId) ||
+    //        (numeric != null && numeric.CountryId != dto.CountryId) ||
+    //        (name != null && name.CountryId != dto.CountryId))
+    //    {
+    //        throw new InvalidOperationException("The supplied country identification details are already in use.");
+    //    }
+
+    //    _mapper.Map(dto, country);
+    //    country.UpdatedAt = DateTime.UtcNow;
+
+    //    _unitOfWork.Country.Update(country);
+    //    await _unitOfWork.SaveChangesAsync();
+
+    //    return _mapper.Map<CountryDto>(country);
+    //}
+
+
     public async Task<CountryDto?> UpdateAsync(UpdateCountryDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+
         var country = await _unitOfWork.Country.GetByIdAsync(dto.CountryId);
 
         if (country == null)
             return null;
 
-        var alpha2 = await _unitOfWork.Country.GetByIsoAlpha2CodeAsync(dto.IsoAlpha2Code);
-        var alpha3 = await _unitOfWork.Country.GetByIsoAlpha3CodeAsync(dto.IsoAlpha3Code);
-        var numeric = await _unitOfWork.Country.GetByNumericCodeAsync(dto.NumericCode);
-        var name = await _unitOfWork.Country.GetByNameAsync(dto.Name);
+        // Normalize incoming values
+        var alpha2Code = dto.IsoAlpha2Code.Trim().ToUpperInvariant();
+        var alpha3Code = dto.IsoAlpha3Code.Trim().ToUpperInvariant();
+        var numericCode = dto.NumericCode.Trim();
+        var name = dto.Name.Trim();
 
-        if ((alpha2 != null && alpha2.CountryId != dto.CountryId) ||
-            (alpha3 != null && alpha3.CountryId != dto.CountryId) ||
-            (numeric != null && numeric.CountryId != dto.CountryId) ||
-            (name != null && name.CountryId != dto.CountryId))
-        {
-            throw new InvalidOperationException("The supplied country identification details are already in use.");
-        }
+        // Check ISO Alpha-2 code
+        var existingByAlpha2 = await _unitOfWork.Country
+            .GetByIsoAlpha2CodeAsync(alpha2Code);
 
+        if (existingByAlpha2 != null &&
+            existingByAlpha2.CountryId != dto.CountryId)
+            throw new InvalidOperationException(
+                $"ISO Alpha-2 code '{alpha2Code}' already exists.");
+
+        // Check ISO Alpha-3 code
+        var existingByAlpha3 = await _unitOfWork.Country
+            .GetByIsoAlpha3CodeAsync(alpha3Code);
+
+        if (existingByAlpha3 != null &&
+            existingByAlpha3.CountryId != dto.CountryId)
+            throw new InvalidOperationException(
+                $"ISO Alpha-3 code '{alpha3Code}' already exists.");
+
+        // Check numeric code
+        var existingByNumeric = await _unitOfWork.Country
+            .GetByNumericCodeAsync(numericCode);
+
+        if (existingByNumeric != null &&
+            existingByNumeric.CountryId != dto.CountryId)
+            throw new InvalidOperationException(
+                $"Numeric code '{numericCode}' already exists.");
+
+        // Check country name
+        var existingByName = await _unitOfWork.Country
+            .GetByNameAsync(name);
+
+        if (existingByName != null &&
+            existingByName.CountryId != dto.CountryId)
+            throw new InvalidOperationException(
+                $"Country name '{name}' already exists.");
+
+        // Update country
         _mapper.Map(dto, country);
+
+        country.IsoAlpha2Code = alpha2Code;
+        country.IsoAlpha3Code = alpha3Code;
+        country.NumericCode = numericCode;
+        country.Name = name;
         country.UpdatedAt = DateTime.UtcNow;
 
         _unitOfWork.Country.Update(country);
@@ -103,7 +170,6 @@ public class CountryService : ICountryService
 
         return _mapper.Map<CountryDto>(country);
     }
-
     public async Task<bool> DeleteAsync(DeleteCountryDto dto)
     {
         var country = await _unitOfWork.Country.GetByIdAsync(dto.CountryId);
