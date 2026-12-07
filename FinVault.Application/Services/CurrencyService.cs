@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
+using FinVault.Application.DTOs.Common;
 using FinVault.Application.DTOs.CurrencyDtos;
-using FinVault.Application.Interfaces.Services;
 using FinVault.Application.Interface.IUnitOfWork;
+using FinVault.Application.Interfaces.Services;
 using FinVault.Domain.Entities;
 
 namespace FinVault.Application.Services;
@@ -208,30 +209,63 @@ public class CurrencyService : ICurrencyService
 
     // 5. SEARCH AND ADMINISTRATION
 
-    public async Task<IEnumerable<CurrencyDto>> SearchAsync(
-        string? searchTerm,
-        bool? isActive,
-        int? countryId,
-        int pageNumber,
-        int pageSize)
+    //public async Task<IEnumerable<CurrencyDto>> SearchAsync(
+    //    string? searchTerm,
+    //    bool? isActive,
+    //    int? countryId,
+    //    int pageNumber,
+    //    int pageSize)
+    //{
+    //    if (pageNumber < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageNumber), "Page number must be greater than zero.");
+
+    //    if (pageSize < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
+
+    //    if (countryId.HasValue && countryId.Value <= 0)
+    //        throw new ArgumentOutOfRangeException(nameof(countryId), "Country ID must be greater than zero.");
+
+    //    var currencies = await _unitOfWork.Currency.SearchCurrenciesAsync(
+    //        searchTerm?.Trim(),
+    //        isActive,
+    //        countryId,
+    //        pageNumber,
+    //        pageSize);
+
+    //    return _mapper.Map<IEnumerable<CurrencyDto>>(currencies);
+    //}
+
+
+    public async Task<PagedResponseDto<CurrencyDto>> SearchAsync(
+    string? searchTerm,
+    bool? isActive,
+    int? countryId,
+    int pageNumber,
+    int pageSize)
     {
         if (pageNumber < 1)
-            throw new ArgumentOutOfRangeException(nameof(pageNumber), "Page number must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(pageNumber));
 
         if (pageSize < 1)
-            throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(pageSize));
 
         if (countryId.HasValue && countryId.Value <= 0)
-            throw new ArgumentOutOfRangeException(nameof(countryId), "Country ID must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(countryId));
 
-        var currencies = await _unitOfWork.Currency.SearchCurrenciesAsync(
+        var (items, totalCount) = await _unitOfWork.Currency.SearchCurrenciesAsync(
             searchTerm?.Trim(),
             isActive,
             countryId,
             pageNumber,
             pageSize);
 
-        return _mapper.Map<IEnumerable<CurrencyDto>>(currencies);
+        return new PagedResponseDto<CurrencyDto>
+        {
+            Items = _mapper.Map<IEnumerable<CurrencyDto>>(items),
+            PageNumber = pageNumber,
+            PageSize = pageSize,
+            TotalCount = totalCount
+        };
     }
 
     public async Task<IEnumerable<CurrencyDto>> GetRecentlyAddedCurrenciesAsync(int count)

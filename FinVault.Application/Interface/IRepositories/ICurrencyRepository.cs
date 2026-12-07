@@ -59,7 +59,14 @@ public interface ICurrencyRepository : IGenericRepository<Currency>
     // Searches currencies by code, numeric code, name or symbol.
     // Supports active-status and country filtering with pagination.
     // Useful for currency management screens.
-    Task<IEnumerable<Currency>> SearchCurrenciesAsync(string? searchTerm, bool? isActive, int? countryId, int pageNumber, int pageSize);
+    //Task<IEnumerable<Currency>> SearchCurrenciesAsync(string? searchTerm, bool? isActive, int? countryId, int pageNumber, int pageSize);
+
+    Task<(IEnumerable<Currency> Items, int TotalCount)> SearchCurrenciesAsync(
+    string? searchTerm,
+    bool? isActive,
+    int? countryId,
+    int pageNumber,
+    int pageSize);
 
 
     // =====================================================

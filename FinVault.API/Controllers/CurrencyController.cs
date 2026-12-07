@@ -1,9 +1,9 @@
-﻿
-using FinVault.Application.DTOs.CurrencyDtos;
+﻿using FinVault.Application.DTOs.CurrencyDtos;
 using FinVault.Application.Interfaces.Services;
 using FinVault.Shared.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinVault.Application.DTOs.Common;
 
 namespace FinVault.API.Controllers;
 
@@ -185,7 +185,8 @@ public sealed class CurrencyController : ControllerBase
         var data = await _currencyService.SearchAsync(
             searchTerm, isActive, countryId, pageNumber, pageSize);
 
-        return Ok(ApiResponse<IEnumerable<CurrencyDto>>.SuccessResponse(data));
+        //return Ok(ApiResponse<IEnumerable<CurrencyDto>>.SuccessResponse(data));
+        return Ok(ApiResponse<PagedResponseDto<CurrencyDto>>.SuccessResponse(data));
     }
 
     [HttpGet("recent")]

@@ -1,4 +1,5 @@
-﻿using FinVault.Application.DTOs.CurrencyDtos;
+﻿using FinVault.Application.DTOs.Common;
+using FinVault.Application.DTOs.CurrencyDtos;
 
 namespace FinVault.Application.Interfaces.Services
 {
@@ -28,12 +29,12 @@ namespace FinVault.Application.Interfaces.Services
         Task<IEnumerable<CurrencyDto>> GetCurrenciesUsedByTransactionsAsync();
 
         // 5. SEARCH AND ADMINISTRATION
-        Task<IEnumerable<CurrencyDto>> SearchAsync(
-            string? searchTerm,
-            bool? isActive,
-            int? countryId,
-            int pageNumber,
-            int pageSize);
+        Task<PagedResponseDto<CurrencyDto>> SearchAsync(
+     string? searchTerm,
+     bool? isActive,
+     int? countryId,
+     int pageNumber,
+     int pageSize);
 
         Task<IEnumerable<CurrencyDto>> GetRecentlyAddedCurrenciesAsync(int count);
 
