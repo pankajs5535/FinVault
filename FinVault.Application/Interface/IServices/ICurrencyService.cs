@@ -30,11 +30,13 @@ namespace FinVault.Application.Interfaces.Services
 
         // 5. SEARCH AND ADMINISTRATION
         Task<PagedResponseDto<CurrencyDto>> SearchAsync(
-     string? searchTerm,
-     bool? isActive,
-     int? countryId,
-     int pageNumber,
-     int pageSize);
+             string? searchTerm,
+             bool? isActive,
+                 string? symbol,
+             int? countryId,
+             int pageNumber,
+             int pageSize);
+
 
         Task<IEnumerable<CurrencyDto>> GetRecentlyAddedCurrenciesAsync(int count);
 

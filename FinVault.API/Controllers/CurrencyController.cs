@@ -1,9 +1,10 @@
-﻿using FinVault.Application.DTOs.CurrencyDtos;
+﻿using FinVault.Application.DTOs.Common;
+using FinVault.Application.DTOs.CurrencyDtos;
 using FinVault.Application.Interfaces.Services;
 using FinVault.Shared.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using FinVault.Application.DTOs.Common;
+using Microsoft.CodeAnalysis;
 
 namespace FinVault.API.Controllers;
 
@@ -169,8 +170,9 @@ public sealed class CurrencyController : ControllerBase
 
     [HttpGet("search")]
     public async Task<IActionResult> Search(
-        [FromQuery] string? searchTerm,
+       [FromQuery] string? searchTerm,
         [FromQuery] bool? isActive,
+        [FromQuery] string? symbol,
         [FromQuery] int? countryId,
         [FromQuery] int pageNumber = 1,
         [FromQuery] int pageSize = 10)
@@ -182,8 +184,11 @@ public sealed class CurrencyController : ControllerBase
                 "Page number and page size must be greater than zero. Country ID must be positive.", 400));
         }
 
+        //var data = await _currencyService.SearchAsync(
+        //    searchTerm, isActive, countryId, pageNumber, pageSize);
+
         var data = await _currencyService.SearchAsync(
-            searchTerm, isActive, countryId, pageNumber, pageSize);
+                searchTerm, isActive, symbol, countryId, pageNumber, pageSize);
 
         //return Ok(ApiResponse<IEnumerable<CurrencyDto>>.SuccessResponse(data));
         return Ok(ApiResponse<PagedResponseDto<CurrencyDto>>.SuccessResponse(data));

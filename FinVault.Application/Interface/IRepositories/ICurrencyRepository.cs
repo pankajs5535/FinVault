@@ -65,6 +65,7 @@ public interface ICurrencyRepository : IGenericRepository<Currency>
     string? searchTerm,
     bool? isActive,
     int? countryId,
+    string? symbol,
     int pageNumber,
     int pageSize);
 

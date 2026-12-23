@@ -236,9 +236,43 @@ public class CurrencyService : ICurrencyService
     //}
 
 
+    //public async Task<PagedResponseDto<CurrencyDto>> SearchAsync(
+    //string? searchTerm,
+    //bool? isActive,
+    //int? countryId,
+    //int pageNumber,
+    //int pageSize)
+    //{
+    //    if (pageNumber < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageNumber));
+
+    //    if (pageSize < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+    //    if (countryId.HasValue && countryId.Value <= 0)
+    //        throw new ArgumentOutOfRangeException(nameof(countryId));
+
+    //    var (items, totalCount) = await _unitOfWork.Currency.SearchCurrenciesAsync(
+    //        searchTerm?.Trim(),
+    //        isActive,
+    //        countryId,
+    //        pageNumber,
+    //        pageSize);
+
+    //    return new PagedResponseDto<CurrencyDto>
+    //    {
+    //        Items = _mapper.Map<IEnumerable<CurrencyDto>>(items),
+    //        PageNumber = pageNumber,
+    //        PageSize = pageSize,
+    //        TotalCount = totalCount
+    //    };
+    //}
+
+
     public async Task<PagedResponseDto<CurrencyDto>> SearchAsync(
     string? searchTerm,
     bool? isActive,
+    string? symbol,
     int? countryId,
     int pageNumber,
     int pageSize)
@@ -256,6 +290,7 @@ public class CurrencyService : ICurrencyService
             searchTerm?.Trim(),
             isActive,
             countryId,
+            symbol?.Trim(),
             pageNumber,
             pageSize);
 

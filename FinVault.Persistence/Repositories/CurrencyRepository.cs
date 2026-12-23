@@ -137,10 +137,55 @@ public class CurrencyRepository : GenericRepository<Currency>, ICurrencyReposito
     //}
 
 
+    //public async Task<(IEnumerable<Currency> Items, int TotalCount)> SearchCurrenciesAsync(
+    //string? searchTerm,
+    //bool? isActive,
+    //int? countryId,
+    //int pageNumber,
+    //int pageSize)
+    //{
+    //    if (pageNumber < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageNumber));
+
+    //    if (pageSize < 1)
+    //        throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+    //    var query = _dbSet.AsNoTracking().AsQueryable();
+
+    //    if (!string.IsNullOrWhiteSpace(searchTerm))
+    //    {
+    //        searchTerm = searchTerm.Trim();
+
+    //        query = query.Where(c =>
+    //            c.CurrencyCode.Contains(searchTerm) ||
+    //            c.NumericCode.Contains(searchTerm) ||
+    //            c.Name.Contains(searchTerm) ||
+    //            c.Symbol.Contains(searchTerm));
+    //    }
+
+    //    if (isActive.HasValue)
+    //        query = query.Where(c => c.IsActive == isActive.Value);
+
+    //    if (countryId.HasValue)
+    //        query = query.Where(c => c.CountryId == countryId.Value);
+
+    //    var totalCount = await query.CountAsync();
+
+    //    var items = await query
+    //        .OrderBy(c => c.Name)
+    //        .Skip((pageNumber - 1) * pageSize)
+    //        .Take(pageSize)
+    //        .ToListAsync();
+
+    //    return (items, totalCount);
+    //}
+
+
     public async Task<(IEnumerable<Currency> Items, int TotalCount)> SearchCurrenciesAsync(
     string? searchTerm,
     bool? isActive,
     int? countryId,
+    string? symbol,
     int pageNumber,
     int pageSize)
     {
@@ -161,6 +206,12 @@ public class CurrencyRepository : GenericRepository<Currency>, ICurrencyReposito
                 c.NumericCode.Contains(searchTerm) ||
                 c.Name.Contains(searchTerm) ||
                 c.Symbol.Contains(searchTerm));
+        }
+
+        if (!string.IsNullOrWhiteSpace(symbol))
+        {
+            symbol = symbol.Trim();
+            query = query.Where(c => c.Symbol == symbol);
         }
 
         if (isActive.HasValue)

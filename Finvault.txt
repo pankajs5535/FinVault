@@ -1,0 +1,371 @@
+# FINVAULT – MASTER PROJECT HANDOVER & DEVELOPMENT TRACKER
+
+## 1. Project Overview
+
+**Project Name:** FinVault  
+**Project Type:** Enterprise Banking Management System  
+**Backend:** ASP.NET Core Web API – .NET 10  
+**Frontend:** React.js  
+**Database:** Microsoft SQL Server  
+**ORM:** Entity Framework Core 10  
+**Architecture:** Layered / Clean Architecture
+
+**Main Objective:** Build an enterprise-level banking management system with secure banking operations, comprehensive business modules, and future AI-powered features.
+
+---
+
+## 2. Technology Stack
+
+### Backend
+- ASP.NET Core Web API – .NET 10
+- C#
+- Entity Framework Core 10
+- SQL Server
+- JWT Authentication
+- Role-Based Authorization
+- Repository Pattern
+- Unit of Work
+- Service Layer Architecture
+- FluentValidation
+- AutoMapper
+- Redis configuration
+- Dependency Injection
+- Middleware for global exception handling
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+- Axios
+- React Router
+- Centralized Axios instance
+- Separate API service files for each module
+
+### Testing
+- Unit Testing
+- Integration Testing
+- API testing using Swagger
+- Frontend and backend integration testing
+
+---
+
+## 3. Backend Solution Structure
+
+Solution name: `FinVault`
+
+Projects:
+
+1. FinVault.API
+2. FinVault.Application
+3. FinVault.Domain
+4. FinVault.Infrastructure
+5. FinVault.Persistence
+6. FinVault.Shared
+7. FinVault.UnitTests
+
+### Existing Backend Work
+
+- Solution architecture established.
+- Domain entity classes and EF Core configurations created.
+- DbContext and SQL Server configuration established.
+- Dependency injection structure established.
+- Authentication and authorization work implemented.
+- JWT authentication and refresh-token workflow developed.
+- Repository and service architecture established.
+- Business controller drafts created.
+- 41 business controllers plus WeatherForecastController are present in the project history.
+- Swagger authentication tested.
+- Local SQL Server database: `FinVaultDB`.
+- Local API previously used: `https://localhost:7156`.
+
+**Important:** Although the backend structure and controller drafts exist, do not assume every endpoint has been fully tested or every business workflow is production-ready.
+
+---
+
+## 4. Frontend Structure and Development Rules
+
+Frontend working directory:
+
+`Fin_Enclave`
+
+### Agreed frontend architecture
+
+- Components organized by business module.
+- Each module has its own page, API and service files.
+- Centralized Axios instance.
+- Centralized API base URL configuration.
+- React Router for navigation.
+- Bootstrap for UI.
+- Backend API integration through separate service files.
+
+### Important Axios rule
+
+All frontend API calls must use the centralized Axios instance.
+
+Do not create separate Axios instances for individual modules.
+
+### Development rules
+
+1. Follow the existing project architecture.
+2. Inspect actual backend DTOs, routes and responses before integration.
+3. Use exact file names and folder paths.
+4. Provide complete code when a file needs replacement.
+5. Never remove existing methods without approval.
+6. Do not introduce placeholders.
+7. Work one step at a time.
+8. Test each module before moving to the next.
+9. Keep explanations short.
+10. Before modifying existing code, explain the intended changes and wait for approval.
+11. Do not modify backend code unless an actual issue requires it.
+
+---
+
+## 5. Completed Frontend Work
+
+### Authentication
+- Centralized Axios instance planned and established as the shared API integration approach.
+- AuthService implemented.
+- Authentication API integration work started.
+- Login, refresh-token, logout and change-password contracts were identified from the backend.
+- Token refresh must use a single-flight approach to prevent multiple simultaneous refresh requests.
+
+### Country Management
+
+Country module developed using the agreed frontend architecture.
+
+Features:
+- Get all countries.
+- Create country.
+- Update country.
+- Delete country.
+- Search countries.
+- Status filtering.
+- Server-side pagination.
+- Inline editing.
+- API integration.
+- Pagination metadata handling.
+
+Country module serves as the UI and coding-style reference for other modules.
+
+### Currency Management
+
+Currency module frontend and backend integration work completed and tested.
+
+Features:
+- Get all currencies.
+- Create currency.
+- Update currency.
+- Delete currency.
+- Search by currency code.
+- Search by numeric code.
+- Search by currency name.
+- Search by currency symbol.
+- Filter by status.
+- Filter by country.
+- Filter by symbol.
+- Server-side pagination.
+- Inline editing.
+- Add currency form.
+- Delete confirmation.
+- Pagination controls.
+- Currency relationship APIs.
+
+### Currency Backend Search
+
+Final agreed search contract:
+
+Controller / Service:
+
+`SearchAsync(string? searchTerm, bool? isActive, string? symbol, int? countryId, int pageNumber, int pageSize)`
+
+Repository:
+
+`SearchCurrenciesAsync(string? searchTerm, bool? isActive, int? countryId, string? symbol, int pageNumber, int pageSize)`
+
+Symbol filtering was tested through Swagger.
+
+Searching for `₹` returned 5 matching currencies.
+
+The React issue was resolved by detecting currency symbols in the search input and sending them through the `symbol` query parameter instead of `searchTerm`.
+
+A Symbol dropdown was also added.
+
+**Currency module testing completed:**
+- Symbol search.
+- Symbol dropdown.
+- Active and inactive filtering.
+- Country filtering.
+- Combined filters.
+- Pagination.
+
+---
+
+## 6. Current Development Position
+
+The Country and Currency modules are the current completed frontend module baselines.
+
+### Next planned module
+
+**Branch Management**
+
+Agreed development sequence:
+
+1. Branch Management
+2. Employee Management
+3. Customer Management
+4. KYC Management
+
+Continue with the actual backend module inventory and dependency order rather than inventing new modules.
+
+For every module:
+
+1. Inspect backend entities, DTOs, repositories, services and controllers.
+2. Verify API endpoints.
+3. Develop React service.
+4. Develop React API wrapper.
+5. Develop React page.
+6. Develop CSS.
+7. Integrate with backend.
+8. Test CRUD, filtering, validation and pagination.
+9. Move to the next module.
+
+---
+
+## 7. Planned AI Features
+
+AI is a future development phase, not an already completed part of FinVault.
+
+### 1. AI Fraud Detection
+- Detect suspicious transactions.
+- Identify unusual transaction patterns.
+- Generate fraud-risk scores.
+- Generate fraud alerts.
+- Flag potentially fraudulent activities.
+
+### 2. AI Transaction Analytics
+- Analyze customer transaction patterns.
+- Generate spending insights.
+- Identify unusual financial activities.
+- Generate financial summaries.
+
+### 3. AI Banking Assistant
+- Banking-related conversational assistant.
+- Answer questions about banking operations.
+- Help users understand their accounts and transactions.
+- Retrieve relevant information from authorized banking data.
+
+### 4. RAG-Based Knowledge Assistant
+- Retrieval-Augmented Generation.
+- Retrieve relevant information from approved documents and banking knowledge.
+- Generate contextual answers using retrieved information.
+- Provide source-grounded responses.
+
+### 5. AI Chat History
+- Store conversation history.
+- Maintain conversation context.
+- Retrieve previous conversations.
+- Track user interactions.
+
+### 6. AI Usage Tracking
+- Track AI requests.
+- Monitor token consumption.
+- Track API usage and costs.
+- Maintain usage statistics.
+
+### 7. AI Content Moderation
+- Detect inappropriate or unsafe user inputs.
+- Validate AI-generated responses.
+- Apply safety rules to the assistant.
+
+### 8. Employee Escalation
+- Escalate unresolved customer queries to employees.
+- Provide conversation context to support staff.
+- Maintain escalation records.
+
+---
+
+## 8. Future AI Tools and Technologies
+
+The following is the proposed AI technology stack. These tools are not yet integrated into FinVault; select and verify them during the AI implementation phase.
+
+| Tool / Technology | Planned Purpose |
+|---|---|
+| OpenAI API Platform | Access AI models through APIs |
+| OpenAI API | Fraud explanations, banking assistant and text generation |
+| LangChain | Organize LLM workflows and integrations |
+| RAG | Retrieve relevant banking information before generating answers |
+| Vector Database | Store and search document embeddings |
+| Embeddings | Convert documents and queries into searchable vectors |
+| Python | Potentially build AI/ML processing services |
+| ML.NET | Potential .NET-based machine learning |
+| Scikit-learn | Traditional machine learning and anomaly detection |
+| Redis | Caching and temporary conversation/session data |
+| Swagger / Postman | Test AI-related APIs |
+| GitHub | Source control and project management |
+
+### Important AI decisions
+
+- OpenAI API Platform was previously discussed.
+- API usage should be treated as a potentially paid service; do not assume it is free.
+- Compare model costs before integration.
+- Keep AI services separate from the core banking business logic.
+- Never expose API keys in React frontend code.
+- Protect customer financial data.
+- Use authorization and data-access restrictions for AI queries.
+- Do not let an AI model directly execute banking transactions without controlled backend validation and authorization.
+
+---
+
+## 9. AI Implementation Roadmap
+
+AI should be introduced after the core banking modules and their APIs are stable.
+
+Suggested sequence:
+
+1. Understand LLMs and OpenAI API basics.
+2. Create a secure AI service in the backend.
+3. Integrate an OpenAI model.
+4. Build a basic Banking Assistant.
+5. Add conversation history.
+6. Implement RAG.
+7. Add document embeddings and vector search.
+8. Develop transaction analytics.
+9. Develop fraud detection.
+10. Add moderation, usage tracking and employee escalation.
+
+Learn each technology while implementing it in FinVault rather than building disconnected demonstrations.
+
+---
+
+## 10. Important Project Development Instructions
+
+When continuing this project in a new chat:
+
+- Treat the existing FinVault source code as the actual baseline.
+- Do not recreate the architecture unnecessarily.
+- Do not assume an API exists without checking the backend.
+- Do not omit methods from existing interfaces or service files.
+- Preserve the agreed coding style.
+- Use .NET 10 and EF Core 10.
+- Use the centralized Axios instance.
+- Keep one module at a time.
+- Do not move ahead until the current module has been tested.
+- Explain proposed changes before modifying existing code.
+- Provide exact file path and filename above every code file.
+- Avoid unnecessary implementation summaries and lengthy explanations.
+
+---
+
+## 11. Immediate Next Step
+
+Continue with:
+
+**Branch Management – Backend Inspection**
+
+First inspect the existing Branch entity, configuration, DTOs, repository, service and controller.
+
+Then identify the exact API endpoints and begin React integration using the Country and Currency modules as references.
+
+**Project priority: Complete core banking functionality first, then implement AI capabilities.**
